@@ -2,8 +2,8 @@
 #include <omp.h>
 #endif
 
-#include "Image.hpp"
-#include "ssd.hpp"
+#include "../include/Image.hpp"
+#include "../include/ssd.hpp"
 
 int main(int argc, char* argv[]) {
     if (argc != 3){
