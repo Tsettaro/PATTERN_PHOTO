@@ -3,6 +3,7 @@
 #endif
 
 #include "Image.hpp"
+#include "ssd.hpp"
 
 int main(int argc, char* argv[]) {
     if (argc != 3){
@@ -16,6 +17,7 @@ int main(int argc, char* argv[]) {
         std::cout << "Кадр: " << photo.get_width() << "x" << photo.get_height() << std::endl;
         std::cout << "Шаблон: " << pattern.get_width() << "x" << pattern.get_height() << std::endl;
 
+        SSD ssd(&photo, &pattern);
     } catch(std::runtime_error& e){
         std::cerr << "ERROR: " << e.what();
         return -2;

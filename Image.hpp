@@ -1,12 +1,9 @@
+#pragma once
+
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
 #include <vector>
 #include <iostream>
-
-struct Warm_map {
-    int out_W;
-    int out_H;
-};
 
 class GrayImage {
     int width = 0;
