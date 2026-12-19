@@ -17,7 +17,7 @@ int main(int argc, char* argv[]) {
         std::cout << "Шаблон: " << pattern.get_width() << "x" << pattern.get_height() << std::endl;
 
     } catch(std::runtime_error& e){
-        std::cerr << e.what();
+        std::cerr << "ERROR: " << e.what();
         return -2;
     }
 }
