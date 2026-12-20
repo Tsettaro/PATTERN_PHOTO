@@ -33,7 +33,7 @@ int main(int argc, char* argv[]) {
         auto t1 = std::chrono::high_resolution_clock::now();
         double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
         #endif
-        std::cout << "Runtime time: " << ms << "ms" << std::endl;
+        std::cout << "Time of execution: " << ms << "ms" << std::endl;
     } catch(std::runtime_error& e){
         std::cerr << "ERROR: " << e.what();
         return -2;
