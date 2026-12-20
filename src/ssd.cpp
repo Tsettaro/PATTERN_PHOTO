@@ -1,7 +1,8 @@
 #include "../include/ssd.hpp"
 #include <stdexcept>
 
-SSD::SSD(GrayImage* image, GrayImage *pattern){
+SSD::SSD(GrayImage* image, GrayImage *pattern)
+    : image(image), pattern(pattern) {
     int _WP = pattern->get_width(), _HP = pattern->get_height();
     int _WI = image->get_width(), _HI = image->get_height();
     
