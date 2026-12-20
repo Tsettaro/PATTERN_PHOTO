@@ -27,6 +27,9 @@ void SSD::run(){
     // map.out_H = _HI - _HP + 1;
     // result.resize(map.out_W * map.out_H);
 
+    #ifdef _OPENMP
+    #pragma omp parallel for schedule(static)
+    #endif
     for (int y = 0; y < map.out_H; ++y) {
         for (int x = 0; x < map.out_W; ++x) {
             double acc = 0.0;
@@ -44,6 +47,7 @@ void SSD::run(){
     save_heatmap("images/heatmap.png", result, map.out_W, map.out_H, 3.0f);
 }
 
+//  Функция вычисляет соответствующие значения красного, зеленого и синего компонентов цвета, записывая их в ссылки r, g и b.
 void SSD::jet_colormap(float t, unsigned char& r, unsigned char& g, unsigned char& b) {
     t = std::clamp(t, 0.0f, 1.0f);
     float rf = std::clamp(1.5f - std::abs(4.0f * t - 3.0f), 0.0f, 1.0f);
@@ -58,8 +62,7 @@ void SSD::jet_colormap(float t, unsigned char& r, unsigned char& g, unsigned cha
 void SSD::save_heatmap(const char* filename, std::vector<float>& result,
                   int out_W, int out_H, float gamma) {
     auto [min_it, max_it] = std::minmax_element(result.begin(), result.end());
-    float min_val = *min_it;
-    float max_val = *max_it;
+    float min_val = *min_it, max_val = *max_it;
     float range = max_val - min_val;
 
     std::vector<unsigned char> rgb(out_W * out_H * 3);
