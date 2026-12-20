@@ -12,9 +12,9 @@ Build the OpenMP version with:
 make openmp
 ```
 
-## Результаты
+## Results
 
-| Исходник | Шаблон | Тепловая карта |
+| Source | Template | Heatmap |
 | --- | --- | --- |
 | ![Исходник с котятами](img/source_image_cat.png) | ![Шаблон котёнка](img/pattern_cat.png) | ![Тепловая карта котёнка](img/heatmap_cat.png) |
 | ![Исходник с котом](img/source_image_eye.png) | ![Шаблон глаза](img/template_image_eye.jpg) | ![Тепловая карта глаза](img/heatmap_eye.png) |
