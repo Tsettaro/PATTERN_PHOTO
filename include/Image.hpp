@@ -15,4 +15,11 @@ public:
     int get_width() {return width;}
     int get_height() {return height;}
 
+    float& operator[](size_t index){
+        if (index > pixels.size()){
+            throw std::runtime_error("invalid index\n");
+        }
+        return pixels[index];
+    }
+
 };

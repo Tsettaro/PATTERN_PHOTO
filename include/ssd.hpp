@@ -12,12 +12,10 @@ struct Warm_map {
 class SSD {
     Warm_map map;
     std::vector<float> result;
-
+    GrayImage* image;
+    GrayImage* pattern;
 public:
     SSD(GrayImage* image, GrayImage *pattern);
-
-    void build_map(GrayImage* image, GrayImage *pattern){
-        return;
-    }
-
+    void build_map(GrayImage* image, GrayImage *pattern);
+    void run();
 };
