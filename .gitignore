@@ -1,4 +1,4 @@
 *.out
 .vscode/
 images/
-pattern_photo
+pattern_photo*
