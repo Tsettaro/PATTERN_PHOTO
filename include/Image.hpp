@@ -5,19 +5,19 @@
 #include <vector>
 #include <iostream>
 
-class GrayImage {
+class Image {
     int width = 0;
     int height = 0;
     std::vector<float> pixels;
 public:
-    GrayImage() = default;
-    GrayImage(char* filename);
+    Image() = default;
+    Image(const char* filename);
 
     int get_width() {return width;}
     int get_height() {return height;}
 
     float& operator[](size_t index){
-        if (index > pixels.size()){
+        if (index >= pixels.size()){
             throw std::runtime_error("invalid index\n");
         }
         return pixels[index];

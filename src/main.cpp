@@ -13,8 +13,8 @@ int main(int argc, char* argv[]) {
         return -1;
     }
     try {
-        GrayImage photo(argv[1]);
-        GrayImage pattern(argv[2]);
+        Image photo(argv[1]);
+        Image pattern(argv[2]);
 
         std::cout << "Кадр: " << photo.get_width() << "x" << photo.get_height() << std::endl;
         std::cout << "Шаблон: " << pattern.get_width() << "x" << pattern.get_height() << std::endl;

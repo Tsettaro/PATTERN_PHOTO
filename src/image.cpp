@@ -4,14 +4,14 @@
 #include "../include/Image.hpp"
 #include <stdexcept>
 
-GrayImage::GrayImage(char* filename) {
+Image::Image(const char* filename) {
     int channels = 0;
-    unsigned char* data = stbi_load(filename, &width, &height, &channels, 1);
+    unsigned char* data = stbi_load(filename, &width, &height, &channels, 3);
     if (data == nullptr)
-        throw std::runtime_error("failed in creating grey photo\n");
+        throw std::runtime_error("failed to load image\n");
     
-    pixels.resize(width * height);
-    for (int i = 0; i < width * height; i++){
+    pixels.resize(width * height * 3);
+    for (size_t i = 0; i < pixels.size(); i++){
         pixels[i] = data[i] / 255.;
     }
     stbi_image_free(data);

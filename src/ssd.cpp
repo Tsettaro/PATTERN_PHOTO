@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
-SSD::SSD(GrayImage* image, GrayImage *pattern)
+SSD::SSD(Image* image, Image *pattern)
     : image(image), pattern(pattern) {
     int _WP = pattern->get_width(), _HP = pattern->get_height();
     int _WI = image->get_width(), _HI = image->get_height();
@@ -34,9 +34,9 @@ void SSD::run(){
         for (int x = 0; x < map.out_W; ++x) {
             double acc = 0.0;
             for (int j = 0; j < _HP; ++j) {
-                float* row_i = &(*image)[(y + j) * _WI + x];
-                float* row_t = &(*pattern)[j * _WP];
-                for (int i = 0; i < _WP; ++i) {
+                float* row_i = &(*image)[((y + j) * _WI + x) * 3];
+                float* row_t = &(*pattern)[j * _WP * 3];
+                for (int i = 0; i < _WP * 3; ++i) {
                     double diff = row_i[i] - row_t[i];
                     acc += diff * diff;
                 }
